@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>ليلى • رفيقتك</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-purple-950 via-black to-pink-950 min-h-screen text-white p-4">
+  <div class="max-w-xl mx-auto">
+    <h1 class="text-3xl font-bold text-center mb-4">💖 ليلى</h1>
+    <div id="chat" class="h-[70vh] overflow-y-auto bg-black/30 rounded-3xl p-4 space-y-4 mb-4"></div>
+    <div class="flex gap-2">
+      <input id="userInput" type="text" class="flex-1 bg-white/10 border border-white/30 rounded-3xl px-5 py-4 text-white" placeholder="اكتب رسالتك...">
+      <button onclick="sendMessage()" class="bg-pink-600 px-8 rounded-3xl">إرسال</button>
+    </div>
+  </div>
+  <script>
+    async function sendMessage() {
+      const input = document.getElementById('userInput');
+      const chat = document.getElementById('chat');
+      const message = input.value.trim();
+      if (!message) return;
+      
+      chat.innerHTML += `<div class="p-4 rounded-3xl bg-purple-600 ml-auto">${message}</div>`;
+      input.value = "";
+
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: message })
+      });
+      const data = await res.json();
+      chat.innerHTML += `<div class="p-4 rounded-3xl bg-zinc-800">${data.reply}</div>`;
+      chat.scrollTop = chat.scrollHeight;
+    }
+  </script>
+</body>
+</html>
